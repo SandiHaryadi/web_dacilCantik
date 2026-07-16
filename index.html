@@ -49,9 +49,15 @@
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 0.75rem; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         .glass-effect { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .admin-glow { box-shadow: 0 0 12px rgba(245, 158, 11, 0.4); border: 2px dashed #f59e0b; }
     </style>
 </head>
 <body class="flex flex-col min-h-screen">
+
+    <!-- Admin Quick Bar Status -->
+    <div id="adminBar" class="hidden bg-amber-500 text-slate-900 px-4 py-2 text-center text-xs font-bold flex items-center justify-center gap-2 shadow-inner">
+        <i class="fas fa-user-shield animate-pulse"></i> Anda masuk sebagai Administrator. Mode Sunting Langsung Aktif!
+    </div>
 
     <nav class="nav-gradient text-white shadow-xl sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -146,51 +152,70 @@
             </div>
 
             <!-- Bagian Quick Stats -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-primary flex items-center justify-center text-xl font-bold"><i class="fas fa-users"></i></div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-slate-800" id="statsSiswa">720+</div>
-                        <div class="text-xs text-slate-500 font-semibold uppercase">Siswa Aktif</div>
+            <div class="relative mb-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-4 group hover:border-amber-400 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-primary flex items-center justify-center text-xl font-bold"><i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-800" id="statsSiswa">720+</div>
+                                <div class="text-xs text-slate-500 font-semibold uppercase">Siswa Aktif</div>
+                            </div>
+                        </div>
+                        <button onclick="editQuickStats('statsSiswa', 'Siswa Aktif')" class="admin-only hidden bg-amber-100 hover:bg-amber-200 text-amber-800 p-2 rounded-lg text-xs font-bold transition"><i class="fas fa-edit"></i></button>
                     </div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-secondary flex items-center justify-center text-xl font-bold"><i class="fas fa-user-tie"></i></div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-slate-800" id="statsGuru">38</div>
-                        <div class="text-xs text-slate-500 font-semibold uppercase">Guru & Staff</div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-4 group hover:border-amber-400 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-teal-100 text-secondary flex items-center justify-center text-xl font-bold"><i class="fas fa-user-tie"></i></div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-800" id="statsGuru">38</div>
+                                <div class="text-xs text-slate-500 font-semibold uppercase">Guru & Staff</div>
+                            </div>
+                        </div>
+                        <button onclick="editQuickStats('statsGuru', 'Guru & Staff')" class="admin-only hidden bg-amber-100 hover:bg-amber-200 text-amber-800 p-2 rounded-lg text-xs font-bold transition"><i class="fas fa-edit"></i></button>
                     </div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-accent flex items-center justify-center text-xl font-bold"><i class="fas fa-school"></i></div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-slate-800" id="statsRombel">24</div>
-                        <div class="text-xs text-slate-500 font-semibold uppercase">Rombongan Belajar</div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-4 group hover:border-amber-400 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-accent flex items-center justify-center text-xl font-bold"><i class="fas fa-school"></i></div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-800" id="statsRombel">24</div>
+                                <div class="text-xs text-slate-500 font-semibold uppercase">Rombongan Belajar</div>
+                            </div>
+                        </div>
+                        <button onclick="editQuickStats('statsRombel', 'Rombongan Belajar')" class="admin-only hidden bg-amber-100 hover:bg-amber-200 text-amber-800 p-2 rounded-lg text-xs font-bold transition"><i class="fas fa-edit"></i></button>
                     </div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold"><i class="fas fa-trophy"></i></div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-slate-800">A</div>
-                        <div class="text-xs text-slate-500 font-semibold uppercase">Akreditasi BAN-SM</div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-4 group hover:border-amber-400 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-800" id="statsAkreditasi">A</div>
+                                <div class="text-xs text-slate-500 font-semibold uppercase">Akreditasi BAN-SM</div>
+                            </div>
+                        </div>
+                        <button onclick="editQuickStats('statsAkreditasi', 'Akreditasi BAN-SM')" class="admin-only hidden bg-amber-100 hover:bg-amber-200 text-amber-800 p-2 rounded-lg text-xs font-bold transition"><i class="fas fa-edit"></i></button>
                     </div>
                 </div>
             </div>
 
             <!-- Sambutan Kepala Sekolah -->
-            <div class="bg-white rounded-3xl p-8 md:p-10 border border-gray-100 shadow-sm mb-12">
+            <div id="sambutanSection" class="bg-white rounded-3xl p-8 md:p-10 border border-gray-100 shadow-sm mb-12 relative group">
+                <div class="admin-only hidden absolute right-6 top-6 z-20">
+                    <button onclick="editSambutan()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow-lg transition">
+                        <i class="fas fa-edit"></i> Edit Sambutan
+                    </button>
+                </div>
                 <div class="flex flex-col md:flex-row gap-8 items-center">
                     <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden shadow-md flex-shrink-0 relative border-4 border-slate-50">
-                        <img src="https://placehold.co/300x300/1e3a8a/ffffff?text=Drs.+Budi+Santoso,+M.Pd" alt="Kepala Sekolah" class="w-full h-full object-cover">
+                        <img id="kepsekPhoto" src="https://placehold.co/300x300/1e3a8a/ffffff?text=Drs.+Budi+Santoso,+M.Pd" alt="Kepala Sekolah" class="w-full h-full object-cover">
                     </div>
                     <div>
                         <div class="text-xs text-secondary font-bold uppercase tracking-widest mb-1">Sambutan Hangat</div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-4">Kepala SMPN 2 Cililin</h2>
-                        <p class="text-slate-600 leading-relaxed mb-4 text-justify">
+                        <p id="kepsekText" class="text-slate-600 leading-relaxed mb-4 text-justify">
                             "Assalamu'alaikum Wr. Wb. Sampurasun. Selamat datang di gerbang informasi digital SMP Negeri 2 Cililin. Melalui website yang interaktif ini, kami berkomitmen menyajikan transparansi kegiatan, sarana komunikasi bagi siswa, pendidik, komite sekolah, masyarakat serta alumni untuk terus memajukan kualitas pendidikan di wilayah Kabupaten Bandung Barat."
                         </p>
-                        <div class="font-bold text-slate-800 text-lg">Drs. Budi Santoso, M.Pd.</div>
-                        <div class="text-sm text-slate-400">NIP. 19680512 199403 1 004</div>
+                        <div id="kepsekName" class="font-bold text-slate-800 text-lg">Drs. Budi Santoso, M.Pd.</div>
+                        <div id="kepsekNip" class="text-sm text-slate-400">NIP. 19680512 199403 1 004</div>
                     </div>
                 </div>
             </div>
@@ -202,9 +227,14 @@
                         <h2 class="text-2xl font-black text-slate-800 border-l-4 border-secondary pl-3">Kabar Terkini & Informasi</h2>
                         <p class="text-slate-500 text-sm mt-1">Ikuti terus berita terbaru seputar kegiatan akademik dan prestasi sekolah kami.</p>
                     </div>
-                    <button onclick="navigate('berita')" class="bg-teal-50 text-secondary hover:bg-secondary hover:text-white px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 group">
-                        Lihat Semua Berita <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-                    </button>
+                    <div class="flex items-center gap-3">
+                        <button onclick="openInlineAddNews()" class="admin-only hidden bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition flex items-center gap-2">
+                            <i class="fas fa-plus"></i> Tambah Berita
+                        </button>
+                        <button onclick="navigate('berita')" class="bg-teal-50 text-secondary hover:bg-secondary hover:text-white px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 group">
+                            Lihat Semua <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
                 </div>
                 <div id="homeNewsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Berita Terkini disisipkan lewat JS -->
@@ -221,7 +251,12 @@
 
             <!-- Visi & Misi Modern Card -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-                <div class="bg-gradient-to-br from-primary to-blue-800 text-white p-8 md:p-10 rounded-3xl shadow-lg relative overflow-hidden">
+                <div class="bg-gradient-to-br from-primary to-blue-800 text-white p-8 md:p-10 rounded-3xl shadow-lg relative overflow-hidden group">
+                    <div class="admin-only hidden absolute right-6 top-6 z-20">
+                        <button onclick="editVisiInline()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow transition">
+                            <i class="fas fa-edit"></i> Edit Visi
+                        </button>
+                    </div>
                     <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-white opacity-5 rounded-full pointer-events-none"></div>
                     <div class="w-12 h-12 rounded-xl bg-white bg-opacity-10 flex items-center justify-center text-xl font-bold mb-6"><i class="fas fa-eye text-amber-300"></i></div>
                     <h2 class="text-3xl font-extrabold mb-4">Visi Sekolah</h2>
@@ -229,7 +264,13 @@
                         <!-- Dimuat secara dinamis melalui JavaScript -->
                     </p>
                 </div>
-                <div class="bg-white p-8 md:p-10 rounded-3xl border border-gray-100 shadow-sm">
+                
+                <div class="bg-white p-8 md:p-10 rounded-3xl border border-gray-100 shadow-sm relative group">
+                    <div class="admin-only hidden absolute right-6 top-6 z-20 flex gap-2">
+                        <button onclick="addMisiInline()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow transition">
+                            <i class="fas fa-plus"></i> Tambah Misi
+                        </button>
+                    </div>
                     <div class="w-12 h-12 rounded-xl bg-teal-50 text-secondary flex items-center justify-center text-xl font-bold mb-6"><i class="fas fa-bullseye"></i></div>
                     <h2 class="text-3xl font-extrabold text-slate-800 mb-4">Misi Sekolah</h2>
                     <ul id="displayMisi" class="space-y-4 text-slate-600">
@@ -240,28 +281,14 @@
 
             <!-- Fasilitas Pendukung -->
             <div class="bg-white p-8 md:p-10 rounded-3xl border border-gray-100 shadow-sm">
-                <h2 class="text-2xl font-bold text-slate-800 mb-8 border-l-4 border-secondary pl-3">Fasilitas Sekolah Kami</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-md transition">
-                        <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-laptop-code"></i></div>
-                        <h3 class="font-bold text-slate-800 mb-2">Lab Komputer</h3>
-                        <p id="displayFasilitas1" class="text-slate-500 text-sm"><!-- Dimuat dinamis --></p>
-                    </div>
-                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-md transition">
-                        <div class="w-12 h-12 bg-teal-100 text-secondary rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-book-reader"></i></div>
-                        <h3 class="font-bold text-slate-800 mb-2">Perpustakaan Digital</h3>
-                        <p id="displayFasilitas2" class="text-slate-500 text-sm"><!-- Dimuat dinamis --></p>
-                    </div>
-                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-md transition">
-                        <div class="w-12 h-12 bg-amber-100 text-accent rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-flask"></i></div>
-                        <h3 class="font-bold text-slate-800 mb-2">Laboratorium IPA</h3>
-                        <p id="displayFasilitas3" class="text-slate-500 text-sm"><!-- Dimuat dinamis --></p>
-                    </div>
-                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-md transition">
-                        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-volleyball-ball"></i></div>
-                        <h3 class="font-bold text-slate-800 mb-2">Sarana Olahraga</h3>
-                        <p id="displayFasilitas4" class="text-slate-500 text-sm"><!-- Dimuat dinamis --></p>
-                    </div>
+                <div class="flex justify-between items-center mb-8 border-l-4 border-secondary pl-3">
+                    <h2 class="text-2xl font-bold text-slate-800">Fasilitas Sekolah Kami</h2>
+                    <button onclick="addFasilitasInline()" class="admin-only hidden bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow transition flex items-center gap-2">
+                        <i class="fas fa-plus"></i> Tambah Fasilitas
+                    </button>
+                </div>
+                <div id="fasilitasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Dimuat dinamis lewat JavaScript -->
                 </div>
             </div>
         </section>
@@ -273,17 +300,22 @@
                     <h1 class="text-3xl font-extrabold text-slate-800">Guru & Staff Pengajar</h1>
                     <p class="text-slate-500 mt-1">Guru profesional, berdedikasi tinggi, membimbing siswa meraih prestasi masa depan.</p>
                 </div>
-                <!-- Filter Search -->
-                <div class="relative w-full md:w-80">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                        <i class="fas fa-search"></i>
-                    </span>
-                    <input type="text" id="searchGuru" oninput="filterGuru()" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="Cari nama atau mata pelajaran...">
+                <!-- Filter Search & Tambah -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-grow md:w-80">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="searchGuru" oninput="filterGuru()" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="Cari nama atau mata pelajaran...">
+                    </div>
+                    <button onclick="openInlineAddGuru()" class="admin-only hidden bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fas fa-plus"></i> Tambah Guru
+                    </button>
                 </div>
             </div>
 
             <div id="guruContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Data guru disuntikkan secara dinamis menggunakan JS dari LocalStorage -->
+                <!-- Data guru disuntikkan secara dinamis menggunakan JS -->
             </div>
         </section>
 
@@ -302,8 +334,7 @@
                         </span>
                         <input type="text" id="searchNews" oninput="filterNews()" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="Cari berita...">
                     </div>
-                    <!-- Tombol Cepat Tambah Konten ketika login -->
-                    <button id="btnTambahBerita" onclick="navigate('dashboard')" class="hidden bg-gradient-to-r from-secondary to-teal-500 text-white px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 font-bold text-sm">
+                    <button onclick="openInlineAddNews()" class="admin-only hidden bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 font-bold text-sm">
                         <i class="fas fa-plus-circle"></i> Tambah Berita
                     </button>
                 </div>
@@ -324,28 +355,33 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
                 <!-- Informasi Kontak Card -->
-                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between h-full">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between h-full relative group">
+                    <div class="admin-only hidden absolute right-6 top-6 z-20">
+                        <button onclick="editContactInfo()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow transition">
+                            <i class="fas fa-edit"></i> Edit Kontak
+                        </button>
+                    </div>
                     <div class="space-y-6">
                         <h2 class="text-2xl font-bold text-slate-800 mb-4">Informasi Kontak</h2>
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-lg flex-shrink-0"><i class="fas fa-map-marked-alt"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-800 text-sm">Alamat Sekolah</h4>
-                                <p class="text-slate-500 text-sm mt-1">Jl. Raya Cililin No. 123, Kecamatan Cililin, Kabupaten Bandung Barat, Jawa Barat - 40562</p>
+                                <p id="contactAddressDisplay" class="text-slate-500 text-sm mt-1">Jl. Raya Cililin No. 123, Kecamatan Cililin, Kabupaten Bandung Barat, Jawa Barat - 40562</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-xl bg-teal-50 text-secondary flex items-center justify-center text-lg flex-shrink-0"><i class="fas fa-phone"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-800 text-sm">Telepon & Fax</h4>
-                                <p class="text-slate-500 text-sm mt-1">(022) 6940123 / Fax: (022) 6940124</p>
+                                <p id="contactPhoneDisplay" class="text-slate-500 text-sm mt-1">(022) 6940123 / Fax: (022) 6940124</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-xl bg-amber-50 text-accent flex items-center justify-center text-lg flex-shrink-0"><i class="fas fa-envelope"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-800 text-sm">Surel Resmi</h4>
-                                <p class="text-slate-500 text-sm mt-1">info@smpn2cililin.sch.id</p>
+                                <p id="contactEmailDisplay" class="text-slate-500 text-sm mt-1">info@smpn2cililin.sch.id</p>
                             </div>
                         </div>
                     </div>
@@ -565,7 +601,7 @@
                 </div>
             </div>
 
-            <!-- Sub Halaman: Kelola Profil Sekolah (Khusus Admin/Superadmin) -->
+            <!-- Sub Halaman: Kelola Profil Sekolah -->
             <div id="profil-tab" class="dash-content-pane hidden">
                 <div class="bg-white rounded-3xl shadow-sm p-8 border border-gray-100 max-w-4xl mx-auto">
                     <h2 class="text-xl font-bold text-slate-800 border-l-4 border-secondary pl-3 mb-6">Kelola Profil & Data Sekolah</h2>
@@ -577,27 +613,6 @@
                         <div>
                             <label class="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">Misi Sekolah (Tulis satu misi per baris / enter)</label>
                             <textarea id="editMisi" rows="6" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="Misi 1&#10;Misi 2&#10;Misi 3..."></textarea>
-                        </div>
-                        <div class="border-t border-gray-100 pt-6">
-                            <h3 class="font-bold text-slate-800 text-sm mb-4"><i class="fas fa-school text-secondary mr-2"></i>Edit Deskripsi Fasilitas Sekolah</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                    <label class="block text-slate-700 text-xs font-bold mb-1">1. Laboratorium Komputer</label>
-                                    <input type="text" id="editFasilitasDesc1" required class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
-                                </div>
-                                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                    <label class="block text-slate-700 text-xs font-bold mb-1">2. Perpustakaan Digital</label>
-                                    <input type="text" id="editFasilitasDesc2" required class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
-                                </div>
-                                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                    <label class="block text-slate-700 text-xs font-bold mb-1">3. Laboratorium IPA</label>
-                                    <input type="text" id="editFasilitasDesc3" required class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
-                                </div>
-                                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                    <label class="block text-slate-700 text-xs font-bold mb-1">4. Sarana Olahraga</label>
-                                    <input type="text" id="editFasilitasDesc4" required class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
-                                </div>
-                            </div>
                         </div>
                         <button type="submit" class="bg-gradient-to-r from-primary to-blue-700 text-white font-bold px-7 py-3 rounded-xl hover:shadow-lg transition flex items-center gap-2 text-sm">
                             <i class="fas fa-save"></i> Perbarui Profil Sekolah
@@ -724,29 +739,19 @@
     <!-- Dialog Kustom: Detail Baca Berita -->
     <div id="beritaModal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <!-- Overlay Transparan Gelap -->
             <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" onclick="closeBeritaModal()"></div>
-
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-            <!-- Konten Box Modal -->
             <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full border border-slate-100">
                 <div class="absolute right-5 top-5 z-20">
                     <button onclick="closeBeritaModal()" class="w-9 h-9 rounded-full bg-slate-900 bg-opacity-40 hover:bg-opacity-70 text-white flex items-center justify-center transition focus:outline-none">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <div id="modalMediaContainer">
-                    <!-- Media Foto / Video YouTube disisipkan via JS -->
-                </div>
+                <div id="modalMediaContainer"></div>
                 <div class="p-8">
-                    <div class="flex items-center gap-3 text-xs text-slate-500 mb-3" id="modalMeta">
-                        <!-- Meta info tanggal -->
-                    </div>
+                    <div class="flex items-center gap-3 text-xs text-slate-500 mb-3" id="modalMeta text-slate-400"></div>
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-800 mb-4" id="modalTitleText">Judul Berita</h3>
-                    <div class="prose max-w-none text-slate-600 leading-relaxed text-sm sm:text-base space-y-4" id="modalContentText" style="white-space: pre-wrap;">
-                        <!-- Paragraf konten -->
-                    </div>
+                    <div class="prose max-w-none text-slate-600 leading-relaxed text-sm sm:text-base space-y-4" id="modalContentText" style="white-space: pre-wrap;"></div>
                     <div class="border-t border-slate-100 mt-6 pt-4 flex justify-between items-center text-xs text-slate-400">
                         <span id="modalAuthor"><i class="fas fa-user-edit mr-1"></i> Oleh: Admin</span>
                         <span>SMPN 2 Cililin</span>
@@ -756,7 +761,38 @@
         </div>
     </div>
 
-    <!-- Dialog Kustom: Dialog Konfirmasi Kustom (Mengganti window.confirm) -->
+    <!-- Dialog Kustom: Editor Serbaguna (Quick Inline Editor Modals) -->
+    <div id="quickEditModal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" onclick="closeQuickEditModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full p-6 border border-slate-100">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fas fa-edit"></i></div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-lg" id="quickEditTitle">Editor Cepat Admin</h4>
+                        <p class="text-xs text-slate-400">Sunting informasi langsung pada halaman web</p>
+                    </div>
+                </div>
+                
+                <form id="quickEditForm" onsubmit="handleQuickEditSubmit(event)" class="space-y-4">
+                    <input type="hidden" id="quickEditTarget">
+                    <input type="hidden" id="quickEditId">
+                    
+                    <div id="quickEditFormFields" class="space-y-4">
+                        <!-- Disisipkan dinamis melalui JS -->
+                    </div>
+                    
+                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-6">
+                        <button type="button" onclick="closeQuickEditModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-md transition">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog Kustom: Dialog Konfirmasi Kustom -->
     <div id="confirmModal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
         <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
             <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" onclick="closeConfirmModal(false)"></div>
@@ -791,7 +827,7 @@
         // State Peran / Akses Pengguna Terautentikasi
         let appRole = 'guest'; 
         let currentUserName = '';
-        let currentUserId = null; // Menyimpan ID user yang saat ini sedang login
+        let currentUserId = null; 
 
         // Database Default Awal Sistem (Mendukung Manajemen User Dinamis)
         const defaultUsers = [
@@ -851,11 +887,31 @@
                 "Memfasilitasi minat dan bakat non-akademik siswa melalui ekstrakurikuler terarah demi kemandirian dan rasa percaya diri tinggi."
             ],
             fasilitas: [
-                "Dua ruang Lab multimedia ber-AC lengkap dengan akses internet kecepatan tinggi untuk ujian nasional & ekstrakurikuler TIK.",
-                "Ribuan koleksi buku fisik, modul belajar elektronik (e-book), serta ruang baca nyaman ber-AC.",
-                "Peralatan eksperimen fisika dan biologi lengkap untuk mempraktekkan sains secara interaktif.",
-                "Lapangan serbaguna luar ruangan yang luas untuk basket, futsal, voli, dan upacara bendera."
+                { id: 1, title: "Lab Komputer", icon: "fas fa-laptop-code", colorBg: "bg-blue-100 text-primary", desc: "Dua ruang Lab multimedia ber-AC lengkap dengan akses internet kecepatan tinggi untuk ujian nasional & ekstrakurikuler TIK." },
+                { id: 2, title: "Perpustakaan Digital", icon: "fas fa-book-reader", colorBg: "bg-teal-100 text-secondary", desc: "Ribuan koleksi buku fisik, modul belajar elektronik (e-book), serta ruang baca nyaman ber-AC." },
+                { id: 3, title: "Laboratorium IPA", icon: "fas fa-flask", colorBg: "bg-amber-100 text-accent", desc: "Peralatan eksperimen fisika dan biologi lengkap untuk mempraktekkan sains secara interaktif." },
+                { id: 4, title: "Sarana Olahraga", icon: "fas fa-volleyball-ball", colorBg: "bg-rose-100 text-rose-600", desc: "Lapangan serbaguna luar ruangan yang luas untuk basket, futsal, voli, dan upacara bendera." }
             ]
+        };
+
+        const defaultSambutan = {
+            nama: "Drs. Budi Santoso, M.Pd.",
+            nip: "NIP. 19680512 199403 1 004",
+            pesan: "Assalamu'alaikum Wr. Wb. Sampurasun. Selamat datang di gerbang informasi digital SMP Negeri 2 Cililin. Melalui website yang interaktif ini, kami berkomitmen menyajikan transparansi kegiatan, sarana komunikasi bagi siswa, pendidik, komite sekolah, masyarakat serta alumni untuk terus memajukan kualitas pendidikan di wilayah Kabupaten Bandung Barat.",
+            foto: "https://placehold.co/300x300/1e3a8a/ffffff?text=Drs.+Budi+Santoso,+M.Pd"
+        };
+
+        const defaultStats = {
+            statsSiswa: "720+",
+            statsGuru: "38",
+            statsRombel: "24",
+            statsAkreditasi: "A"
+        };
+
+        const defaultContact = {
+            address: "Jl. Raya Cililin No. 123, Kecamatan Cililin, Kabupaten Bandung Barat, Jawa Barat - 40562",
+            phone: "(022) 6940123 / Fax: (022) 6940124",
+            email: "info@smpn2cililin.sch.id"
         };
 
         // Memuat Database dari LocalStorage atau mengeset default
@@ -864,6 +920,9 @@
         let inboxData = JSON.parse(localStorage.getItem('smpn2_inbox')) || defaultInbox;
         let profileData = JSON.parse(localStorage.getItem('smpn2_profile')) || defaultProfile;
         let usersData = JSON.parse(localStorage.getItem('smpn2_users')) || defaultUsers;
+        let statsData = JSON.parse(localStorage.getItem('smpn2_stats')) || defaultStats;
+        let sambutanData = JSON.parse(localStorage.getItem('smpn2_sambutan')) || defaultSambutan;
+        let contactData = JSON.parse(localStorage.getItem('smpn2_contact')) || defaultContact;
 
         // Menyimpan data lokal kembali ke LocalStorage
         function saveData() {
@@ -872,9 +931,12 @@
             localStorage.setItem('smpn2_inbox', JSON.stringify(inboxData));
             localStorage.setItem('smpn2_profile', JSON.stringify(profileData));
             localStorage.setItem('smpn2_users', JSON.stringify(usersData));
+            localStorage.setItem('smpn2_stats', JSON.stringify(statsData));
+            localStorage.setItem('smpn2_sambutan', JSON.stringify(sambutanData));
+            localStorage.setItem('smpn2_contact', JSON.stringify(contactData));
         }
 
-        // --- SISTEM NOTIFIKASI & POPUP KUSTOM ---
+        // --- STREAMING_CHUNK: Menyusun sistem notifikasi dan konfirmasi... ---
         window.showToast = function(msg, type = 'info') {
             const toast = document.getElementById('toastMessage');
             const toastText = document.getElementById('toastText');
@@ -897,7 +959,6 @@
             }, 3500);
         };
 
-        // Mengganti fungsionalitas standard confirm() yang dilarang
         let confirmPromiseResolver = null;
         window.showConfirm = function(title, msg) {
             document.getElementById('confirmTitle').innerText = title;
@@ -919,6 +980,7 @@
 
         document.getElementById('confirmYesBtn').onclick = () => closeConfirmModal(true);
 
+        // --- NAVIGATION ---
         window.navigate = function(pageId) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
             const target = document.getElementById(pageId);
@@ -927,21 +989,22 @@
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            // Perbarui gaya aktif pada link navigasi desktop
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('bg-white', 'bg-opacity-20');
             });
 
-            // Sinkronisasi data saat berpindah tab
             if (pageId === 'beranda') {
                 renderHomeNews();
                 updateStatsHome();
+                renderSambutan();
             } else if (pageId === 'berita') {
                 renderBeritaPage();
             } else if (pageId === 'data-guru') {
                 renderGuruPage();
             } else if (pageId === 'data-sekolah') {
                 renderDataSekolah();
+            } else if (pageId === 'kontak') {
+                renderContactPage();
             } else if (pageId === 'dashboard') {
                 renderManagementTable();
                 renderManagementGuruTable();
@@ -963,25 +1026,22 @@
             }
         };
 
-        // --- MANIPULASI FORMAT DATA ---
         function extractYoutubeId(url) {
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
             const match = url.match(regExp);
             return (match && match[2].length === 11) ? match[2] : null;
         }
 
-        // --- SISTEM AUTH / PORTAL LOGIN DINAMIS ---
+        // --- STREAMING_CHUNK: Mengelola autentikasi login pegawai... ---
         window.handleLogin = function(e) {
             e.preventDefault();
             const pin = document.getElementById('passcode').value;
-
-            // Cari user terdaftar di database dinamis
             const foundUser = usersData.find(u => u.pin === pin);
 
             if (foundUser) {
                 appRole = foundUser.role;
                 currentUserName = foundUser.name;
-                currentUserId = foundUser.id; // Catat ID login aktif
+                currentUserId = foundUser.id; 
                 
                 updateUIAfterLogin();
                 showToast(`Selamat datang, ${currentUserName}!`, "success");
@@ -1007,39 +1067,46 @@
         function updateUIAfterLogin() {
             const navLoginBtn = document.getElementById('navLoginBtn');
             const mobLoginBtn = document.getElementById('mobileNavLoginBtn');
-            const btnTambah = document.getElementById('btnTambahBerita');
+            const adminBar = document.getElementById('adminBar');
+
+            // Toggle admin visual helpers
+            const adminElements = document.querySelectorAll('.admin-only');
             
-            const tabGuruBtn = document.getElementById('tab-guru-btn');
-            const tabPesanBtn = document.getElementById('tab-pesan-btn');
-            const tabProfilBtn = document.getElementById('tab-profil-btn');
-            const tabUserBtn = document.getElementById('tab-user-btn');
-            const formBeritaSection = document.getElementById('formBeritaSection');
-            const listBeritaSection = document.getElementById('listBeritaSection');
+            if (appRole === 'admin' || appRole === 'superadmin') {
+                adminBar.classList.remove('hidden');
+                adminElements.forEach(el => el.classList.remove('hidden'));
+            } else {
+                adminBar.classList.add('hidden');
+                adminElements.forEach(el => el.classList.add('hidden'));
+            }
 
             if (appRole !== 'guest') {
                 navLoginBtn.innerHTML = `<i class="fas fa-th-large"></i> Dashboard`;
                 navLoginBtn.onclick = () => navigate('dashboard');
                 mobLoginBtn.innerHTML = `Ke Dashboard`;
                 mobLoginBtn.onclick = () => { navigate('dashboard'); toggleMobileMenu(); };
-                btnTambah.classList.remove('hidden');
                 document.getElementById('userNameDisplay').innerText = currentUserName + ` (${appRole.toUpperCase()})`;
                 
                 // Konfigurasi hak akses menu dashboard
+                const tabGuruBtn = document.getElementById('tab-guru-btn');
+                const tabPesanBtn = document.getElementById('tab-pesan-btn');
+                const tabProfilBtn = document.getElementById('tab-profil-btn');
+                const tabUserBtn = document.getElementById('tab-user-btn');
+                const formBeritaSection = document.getElementById('formBeritaSection');
+                const listBeritaSection = document.getElementById('listBeritaSection');
+
                 if (appRole === 'guru') {
-                    // Guru hanya boleh menambah berita saja
                     if (tabGuruBtn) tabGuruBtn.classList.add('hidden');
                     if (tabPesanBtn) tabPesanBtn.classList.add('hidden');
                     if (tabProfilBtn) tabProfilBtn.classList.add('hidden');
                     if (tabUserBtn) tabUserBtn.classList.add('hidden');
                     
-                    // Tata letak form pengisian penuh (full width) & sembunyikan daftar arsip
                     if (listBeritaSection) listBeritaSection.classList.add('hidden');
                     if (formBeritaSection) {
                         formBeritaSection.className = "bg-white rounded-3xl shadow-sm p-8 border border-gray-100 col-span-3 max-w-2xl mx-auto w-full";
                     }
                     switchDashboardTab('berita-tab');
                 } else if (appRole === 'admin') {
-                    // Admin Konten tidak bisa manajemen user, tapi bisa yang lain
                     if (tabGuruBtn) tabGuruBtn.classList.remove('hidden');
                     if (tabPesanBtn) tabPesanBtn.classList.remove('hidden');
                     if (tabProfilBtn) tabProfilBtn.classList.remove('hidden');
@@ -1051,7 +1118,6 @@
                     }
                     switchDashboardTab('berita-tab');
                 } else {
-                    // Superadmin memiliki kontrol penuh ke semua menu (termasuk manajemen user)
                     if (tabGuruBtn) tabGuruBtn.classList.remove('hidden');
                     if (tabPesanBtn) tabPesanBtn.classList.remove('hidden');
                     if (tabProfilBtn) tabProfilBtn.classList.remove('hidden');
@@ -1068,10 +1134,218 @@
                 navLoginBtn.onclick = () => navigate('login');
                 mobLoginBtn.innerHTML = `Masuk Portal Pegawai`;
                 mobLoginBtn.onclick = () => { navigate('login'); toggleMobileMenu(); };
-                btnTambah.classList.add('hidden');
+            }
+
+            // Re-render views to inject/remove inline buttons
+            renderHomeNews();
+            renderBeritaPage();
+            renderGuruPage();
+            renderDataSekolah();
+            renderSambutan();
+            updateStatsHome();
+            renderContactPage();
+        }
+
+        // --- STREAMING_CHUNK: Menyusun fungsi Inline CRUD serbaguna (Editor Modal)... ---
+        window.openQuickEditModal = function(title, target, fieldsHtml, id = '') {
+            document.getElementById('quickEditTitle').innerText = title;
+            document.getElementById('quickEditTarget').value = target;
+            document.getElementById('quickEditId').value = id;
+            document.getElementById('quickEditFormFields').innerHTML = fieldsHtml;
+            document.getElementById('quickEditModal').classList.remove('hidden');
+        };
+
+        window.closeQuickEditModal = function() {
+            document.getElementById('quickEditModal').classList.add('hidden');
+            document.getElementById('quickEditForm').reset();
+        };
+
+        // Mengatasi pengolahan submit untuk editor cepat admin
+        window.handleQuickEditSubmit = function(e) {
+            e.preventDefault();
+            const target = document.getElementById('quickEditTarget').value;
+            const id = document.getElementById('quickEditId').value;
+
+            if (target === 'stats') {
+                statsData[id] = document.getElementById('statsValue').value;
+                saveData();
+                updateStatsHome();
+                showToast("Statistik berhasil disunting!", "success");
+            } 
+            else if (target === 'sambutan') {
+                sambutanData.nama = document.getElementById('sambNama').value;
+                sambutanData.nip = document.getElementById('sambNip').value;
+                sambutanData.pesan = document.getElementById('sambPesan').value;
+                sambutanData.foto = document.getElementById('sambFoto').value;
+                saveData();
+                renderSambutan();
+                showToast("Sambutan Kepala Sekolah berhasil disunting!", "success");
+            }
+            else if (target === 'visi') {
+                profileData.visi = document.getElementById('editVisiVal').value;
+                saveData();
+                renderDataSekolah();
+                showToast("Visi sekolah berhasil diperbarui!", "success");
+            }
+            else if (target === 'misi_add') {
+                const newMisi = document.getElementById('newMisiVal').value;
+                profileData.misi.push(newMisi);
+                saveData();
+                renderDataSekolah();
+                showToast("Misi berhasil ditambahkan!", "success");
+            }
+            else if (target === 'misi_edit') {
+                const updatedMisi = document.getElementById('editMisiVal').value;
+                profileData.misi[id] = updatedMisi;
+                saveData();
+                renderDataSekolah();
+                showToast("Misi berhasil diperbarui!", "success");
+            }
+            else if (target === 'fasilitas_add') {
+                const title = document.getElementById('fTitle').value;
+                const desc = document.getElementById('fDesc').value;
+                const icon = document.getElementById('fIcon').value;
+                
+                profileData.fasilitas.push({
+                    id: Date.now(),
+                    title: title,
+                    desc: desc,
+                    icon: icon,
+                    colorBg: "bg-teal-100 text-secondary"
+                });
+                saveData();
+                renderDataSekolah();
+                showToast("Fasilitas baru berhasil ditambahkan!", "success");
+            }
+            else if (target === 'fasilitas_edit') {
+                const index = profileData.fasilitas.findIndex(f => f.id == id);
+                if (index !== -1) {
+                    profileData.fasilitas[index].title = document.getElementById('fTitle').value;
+                    profileData.fasilitas[index].desc = document.getElementById('fDesc').value;
+                    profileData.fasilitas[index].icon = document.getElementById('fIcon').value;
+                    saveData();
+                    renderDataSekolah();
+                    showToast("Fasilitas berhasil diperbarui!", "success");
+                }
+            }
+            else if (target === 'guru_inline_add' || target === 'guru_inline_edit') {
+                const gName = document.getElementById('gName').value;
+                const gSubject = document.getElementById('gSubject').value;
+                const gPhoto = document.getElementById('gPhoto').value;
+
+                if (target === 'guru_inline_add') {
+                    teachersData.push({
+                        id: Date.now(),
+                        name: gName,
+                        subject: gSubject,
+                        photo: gPhoto || `https://placehold.co/300x300/1e3a8a/ffffff?text=${encodeURIComponent(gName)}`
+                    });
+                    showToast("Data Guru baru sukses ditambahkan!", "success");
+                } else {
+                    const idx = teachersData.findIndex(g => g.id == id);
+                    if (idx !== -1) {
+                        teachersData[idx].name = gName;
+                        teachersData[idx].subject = gSubject;
+                        teachersData[idx].photo = gPhoto || teachersData[idx].photo;
+                        showToast("Profil Guru berhasil diperbarui!", "success");
+                    }
+                }
+                saveData();
+                renderGuruPage();
+                updateStatsHome();
+            }
+            else if (target === 'news_inline_add' || target === 'news_inline_edit') {
+                const title = document.getElementById('nTitle').value;
+                const type = document.getElementById('nType').value;
+                const mediaUrl = type !== 'text' ? document.getElementById('nMediaUrl').value : '';
+                const content = document.getElementById('nContent').value;
+
+                if (target === 'news_inline_add') {
+                    newsData.unshift({
+                        id: Date.now(),
+                        title: title,
+                        type: type,
+                        content: content,
+                        mediaUrl: mediaUrl,
+                        timestamp: Date.now(),
+                        author: currentUserName || "Administrator"
+                    });
+                    showToast("Berita baru berhasil diterbitkan!", "success");
+                } else {
+                    const idx = newsData.findIndex(n => n.id == id);
+                    if (idx !== -1) {
+                        newsData[idx].title = title;
+                        newsData[idx].type = type;
+                        newsData[idx].mediaUrl = mediaUrl;
+                        newsData[idx].content = content;
+                        showToast("Berita berhasil diperbarui!", "success");
+                    }
+                }
+                saveData();
+                renderBeritaPage();
+                renderHomeNews();
+            }
+            else if (target === 'contact_edit') {
+                contactData.address = document.getElementById('cAddress').value;
+                contactData.phone = document.getElementById('cPhone').value;
+                contactData.email = document.getElementById('cEmail').value;
+                saveData();
+                renderContactPage();
+                showToast("Informasi kontak sekolah berhasil diperbarui!", "success");
+            }
+
+            closeQuickEditModal();
+        };
+
+        // --- MANAJEMEN SAMBUTAN ---
+        function renderSambutan() {
+            document.getElementById('kepsekPhoto').src = sambutanData.foto;
+            document.getElementById('kepsekText').innerText = `"${sambutanData.pesan}"`;
+            document.getElementById('kepsekName').innerText = sambutanData.nama;
+            document.getElementById('kepsekNip').innerText = sambutanData.nip;
+        }
+
+        window.editSambutan = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nama Kepala Sekolah</label>
+                    <input type="text" id="sambNama" value="${sambutanData.nama}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">NIP Kepala Sekolah</label>
+                    <input type="text" id="sambNip" value="${sambutanData.nip}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Pesan / Isi Sambutan</label>
+                    <textarea id="sambPesan" rows="6" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">${sambutanData.pesan}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">URL Foto Kepala Sekolah</label>
+                    <input type="url" id="sambFoto" value="${sambutanData.foto}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+            `;
+            openQuickEditModal("Edit Sambutan Kepala Sekolah", "sambutan", fields);
+        };
+
+        // --- MANAJEMEN QUICK STATS ---
+        window.editQuickStats = function(key, label) {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nilai Data Statistik (${label})</label>
+                    <input type="text" id="statsValue" value="${statsData[key]}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500 text-center font-bold text-lg">
+                </div>
+            `;
+            openQuickEditModal(`Edit Statistik: ${label}`, "stats", fields, key);
+        };
+
+        function updateStatsHome() {
+            for (const key in statsData) {
+                const el = document.getElementById(key);
+                if (el) el.innerText = statsData[key];
             }
         }
 
+        // --- STREAMING_CHUNK: Menyusun fungsi render inline untuk berita dan pengumuman... ---
         // --- MANAJEMEN BERITA ---
         function createNewsCardHTML(item) {
             const date = new Date(parseInt(item.timestamp)).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -1093,8 +1367,17 @@
                 mediaHTML = `<div class="h-48 bg-gradient-to-br from-primary to-secondary w-full flex items-center justify-center text-white"><i class="fas fa-newspaper text-5xl opacity-40"></i></div>`;
             }
 
+            // Integrasi tombol aksi cepat khusus Admin
+            const adminActionButtons = (appRole === 'admin' || appRole === 'superadmin') ? `
+                <div class="absolute top-3 left-3 z-30 flex gap-1.5">
+                    <button onclick="event.stopPropagation(); openInlineEditNews(${item.id})" class="bg-amber-500 hover:bg-amber-600 text-slate-950 p-2 rounded-xl text-xs font-bold transition shadow-lg"><i class="fas fa-edit"></i> Edit</button>
+                    <button onclick="event.stopPropagation(); deleteNewsInline(${item.id})" class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-xl text-xs font-bold transition shadow-lg"><i class="fas fa-trash"></i> Hapus</button>
+                </div>
+            ` : '';
+
             return `
-                <div class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full border border-gray-100 group cursor-pointer" onclick="openBeritaModal(${item.id})">
+                <div class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full border border-gray-100 group cursor-pointer relative" onclick="openBeritaModal(${item.id})">
+                    ${adminActionButtons}
                     <div class="relative overflow-hidden">
                         ${mediaHTML}
                     </div>
@@ -1195,10 +1478,230 @@
             }
         };
 
-        // --- DATA GURU ---
+        // --- STREAMING_CHUNK: Mengatur inline CRUD untuk model Berita & Informasi... ---
+        // INLINE ADD & EDIT BERITA
+        window.openInlineAddNews = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Judul Berita</label>
+                    <input type="text" id="nTitle" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Jenis Media</label>
+                    <select id="nType" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                        <option value="text">Artikel Teks Saja</option>
+                        <option value="image">Artikel dengan Gambar</option>
+                        <option value="video">Artikel dengan Video YouTube</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">URL Media (Foto/Video) - Kosongkan jika teks saja</label>
+                    <input type="url" id="nMediaUrl" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500" placeholder="https://...">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Penjelasan Lengkap / Isi Berita</label>
+                    <textarea id="nContent" rows="6" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+            `;
+            openQuickEditModal("Tambah Berita Baru (Inline)", "news_inline_add", fields);
+        };
+
+        window.openInlineEditNews = function(id) {
+            const item = newsData.find(x => x.id === id);
+            if (!item) return;
+
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Judul Berita</label>
+                    <input type="text" id="nTitle" value="${item.title}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Jenis Media</label>
+                    <select id="nType" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                        <option value="text" ${item.type === 'text' ? 'selected' : ''}>Artikel Teks Saja</option>
+                        <option value="image" ${item.type === 'image' ? 'selected' : ''}>Artikel dengan Gambar</option>
+                        <option value="video" ${item.type === 'video' ? 'selected' : ''}>Artikel dengan Video YouTube</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">URL Media (Foto/Video)</label>
+                    <input type="url" id="nMediaUrl" value="${item.mediaUrl || ''}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Penjelasan Lengkap / Isi Berita</label>
+                    <textarea id="nContent" rows="6" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">${item.content}</textarea>
+                </div>
+            `;
+            openQuickEditModal("Edit Berita (Inline)", "news_inline_edit", fields, id);
+        };
+
+        window.deleteNewsInline = async function(id) {
+            const setuju = await showConfirm("Hapus Berita", "Apakah Anda yakin ingin menghapus berita ini secara permanen?");
+            if (setuju) {
+                newsData = newsData.filter(x => x.id !== id);
+                saveData();
+                renderBeritaPage();
+                renderHomeNews();
+                showToast("Berita sukses dihapus!", "success");
+            }
+        };
+
+        // --- STREAMING_CHUNK: Menyusun halaman Profil (Data Sekolah) secara inline... ---
+        // --- PROFIL SEKOLAH (VISI, MISI, FASILITAS) ---
+        window.renderDataSekolah = function() {
+            const displayVisi = document.getElementById('displayVisi');
+            const displayMisi = document.getElementById('displayMisi');
+            const fasilitasGrid = document.getElementById('fasilitasGrid');
+            
+            if (displayVisi) {
+                displayVisi.innerText = `"${profileData.visi}"`;
+            }
+            
+            if (displayMisi) {
+                displayMisi.innerHTML = profileData.misi.map((m, index) => {
+                    const inlineAction = (appRole === 'admin' || appRole === 'superadmin') ? `
+                        <div class="inline-flex gap-1 ml-3">
+                            <button onclick="editMisiInline(${index})" class="text-amber-600 hover:bg-amber-50 p-1.5 rounded transition text-xs font-bold"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteMisiInline(${index})" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded transition text-xs font-bold"><i class="fas fa-trash"></i></button>
+                        </div>
+                    ` : '';
+
+                    return `
+                        <li class="flex items-start justify-between gap-3 p-1 rounded-lg hover:bg-slate-50 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-secondary flex-shrink-0 flex items-center justify-center text-xs font-bold mt-1">${index + 1}</span>
+                                <span class="text-slate-600">${m}</span>
+                            </div>
+                            ${inlineAction}
+                        </li>
+                    `;
+                }).join('');
+            }
+
+            if (fasilitasGrid) {
+                fasilitasGrid.innerHTML = profileData.fasilitas.map((f, index) => {
+                    const inlineAction = (appRole === 'admin' || appRole === 'superadmin') ? `
+                        <div class="absolute top-3 right-3 flex gap-1 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="editFasilitasInline(${f.id})" class="bg-amber-400 hover:bg-amber-500 text-slate-900 p-1.5 rounded-lg text-xs font-bold transition shadow-md"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteFasilitasInline(${f.id})" class="bg-red-600 hover:bg-red-700 text-white p-1.5 rounded-lg text-xs font-bold transition shadow-md"><i class="fas fa-trash"></i></button>
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-md transition relative group">
+                            ${inlineAction}
+                            <div class="w-12 h-12 ${f.colorBg || 'bg-teal-100 text-secondary'} rounded-xl flex items-center justify-center text-xl mb-4"><i class="${f.icon}"></i></div>
+                            <h3 class="font-bold text-slate-800 mb-2">${f.title}</h3>
+                            <p class="text-slate-500 text-sm">${f.desc}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+        };
+
+        window.editVisiInline = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Visi Sekolah</label>
+                    <textarea id="editVisiVal" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">${profileData.visi}</textarea>
+                </div>
+            `;
+            openQuickEditModal("Sunting Visi Sekolah", "visi", fields);
+        };
+
+        window.addMisiInline = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Teks Misi Baru</label>
+                    <input type="text" id="newMisiVal" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+            `;
+            openQuickEditModal("Tambah Misi Baru", "misi_add", fields);
+        };
+
+        window.editMisiInline = function(index) {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Sunting Teks Misi</label>
+                    <input type="text" id="editMisiVal" value="${profileData.misi[index]}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+            `;
+            openQuickEditModal("Sunting Misi Sekolah", "misi_edit", fields, index);
+        };
+
+        window.deleteMisiInline = async function(index) {
+            const setuju = await showConfirm("Hapus Misi", "Yakin ingin menghapus poin misi ini?");
+            if (setuju) {
+                profileData.misi.splice(index, 1);
+                saveData();
+                renderDataSekolah();
+                showToast("Poin misi berhasil dihapus.", "success");
+            }
+        };
+
+        // --- CRUD FASILITAS INLINE ---
+        window.addFasilitasInline = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nama Fasilitas</label>
+                    <input type="text" id="fTitle" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Ikon Font Awesome</label>
+                    <input type="text" id="fIcon" value="fas fa-school" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Deskripsi Fasilitas</label>
+                    <textarea id="fDesc" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+            `;
+            openQuickEditModal("Tambah Fasilitas Sekolah", "fasilitas_add", fields);
+        };
+
+        window.editFasilitasInline = function(id) {
+            const f = profileData.fasilitas.find(x => x.id == id);
+            if (!f) return;
+
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nama Fasilitas</label>
+                    <input type="text" id="fTitle" value="${f.title}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Ikon Font Awesome</label>
+                    <input type="text" id="fIcon" value="${f.icon}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Deskripsi Fasilitas</label>
+                    <textarea id="fDesc" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">${f.desc}</textarea>
+                </div>
+            `;
+            openQuickEditModal("Edit Fasilitas Sekolah", "fasilitas_edit", fields, id);
+        };
+
+        window.deleteFasilitasInline = async function(id) {
+            const setuju = await showConfirm("Hapus Fasilitas", "Apakah Anda yakin ingin menghapus fasilitas ini?");
+            if (setuju) {
+                profileData.fasilitas = profileData.fasilitas.filter(x => x.id != id);
+                saveData();
+                renderDataSekolah();
+                showToast("Fasilitas berhasil dihapus.", "success");
+            }
+        };
+
+        // --- STREAMING_CHUNK: Menyusun inline CRUD untuk guru dan pengajar... ---
+        // --- MANAJEMEN DATA GURU ---
         function createGuruCardHTML(teacher) {
+            const adminActionButtons = (appRole === 'admin' || appRole === 'superadmin') ? `
+                <div class="absolute top-3 right-3 z-20 flex gap-1">
+                    <button onclick="openInlineEditGuru(${teacher.id})" class="bg-amber-400 hover:bg-amber-500 text-slate-900 p-2 rounded-xl text-xs font-bold transition shadow-md"><i class="fas fa-edit"></i> Edit</button>
+                    <button onclick="deleteGuruInline(${teacher.id})" class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-xl text-xs font-bold transition shadow-md"><i class="fas fa-trash"></i> Hapus</button>
+                </div>
+            ` : '';
+
             return `
-                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 overflow-hidden text-center group">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 overflow-hidden text-center group relative">
+                    ${adminActionButtons}
                     <div class="relative overflow-hidden w-full h-56 bg-slate-100">
                         <img src="${teacher.photo || 'https://placehold.co/300x300/e2e8f0/475569?text=SMPN+2'}" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="${teacher.name}">
                     </div>
@@ -1221,6 +1724,83 @@
             const filtered = teachersData.filter(t => t.name.toLowerCase().includes(val) || t.subject.toLowerCase().includes(val));
             const container = document.getElementById('guruContainer');
             container.innerHTML = filtered.map(t => createGuruCardHTML(t)).join('');
+        };
+
+        // INLINE ADD & EDIT GURU
+        window.openInlineAddGuru = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nama Lengkap & Gelar</label>
+                    <input type="text" id="gName" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Mata Pelajaran / Jabatan</label>
+                    <input type="text" id="gSubject" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">URL Foto Guru</label>
+                    <input type="url" id="gPhoto" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500" placeholder="Kosongkan untuk otomatis generator foto">
+                </div>
+            `;
+            openQuickEditModal("Tambah Pendidik / Guru Baru", "guru_inline_add", fields);
+        };
+
+        window.openInlineEditGuru = function(id) {
+            const t = teachersData.find(x => x.id === id);
+            if (!t) return;
+
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nama Lengkap & Gelar</label>
+                    <input type="text" id="gName" value="${t.name}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Mata Pelajaran / Jabatan</label>
+                    <input type="text" id="gSubject" value="${t.subject}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">URL Foto Guru</label>
+                    <input type="url" id="gPhoto" value="${t.photo.includes('placehold') ? '' : t.photo}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500" placeholder="Kosongkan untuk otomatis generator foto">
+                </div>
+            `;
+            openQuickEditModal("Edit Informasi Guru", "guru_inline_edit", fields, id);
+        };
+
+        window.deleteGuruInline = async function(id) {
+            const setuju = await showConfirm("Hapus Guru", "Apakah Anda yakin ingin mengeluarkan guru ini dari database?");
+            if (setuju) {
+                teachersData = teachersData.filter(x => x.id !== id);
+                saveData();
+                renderGuruPage();
+                updateStatsHome();
+                showToast("Informasi guru berhasil dihapus.", "success");
+            }
+        };
+
+        // --- STREAMING_CHUNK: Menyusun inline CRUD untuk halaman kontak... ---
+        // --- MANAJEMEN HALAMAN KONTAK ---
+        function renderContactPage() {
+            document.getElementById('contactAddressDisplay').innerText = contactData.address;
+            document.getElementById('contactPhoneDisplay').innerText = contactData.phone;
+            document.getElementById('contactEmailDisplay').innerText = contactData.email;
+        }
+
+        window.editContactInfo = function() {
+            const fields = `
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Alamat Kampus</label>
+                    <input type="text" id="cAddress" value="${contactData.address}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Nomor Telepon / Fax</label>
+                    <input type="text" id="cPhone" value="${contactData.phone}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-xs font-bold mb-1">Email Resmi</label>
+                    <input type="email" id="cEmail" value="${contactData.email}" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+            `;
+            openQuickEditModal("Sunting Kontak Sekolah", "contact_edit", fields);
         };
 
         // --- PESAN MASUK (INBOX KONTAK) ---
@@ -1283,45 +1863,11 @@
             }
         };
 
-        // --- MANAJEMEN DATA & PROFIL SEKOLAH (DINAMIS) ---
-        function renderDataSekolah() {
-            const displayVisi = document.getElementById('displayVisi');
-            const displayMisi = document.getElementById('displayMisi');
-            
-            if (displayVisi) {
-                displayVisi.innerText = `"${profileData.visi}"`;
-            }
-            
-            if (displayMisi) {
-                displayMisi.innerHTML = profileData.misi.map((m, index) => `
-                    <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-teal-100 text-secondary flex-shrink-0 flex items-center justify-center text-xs font-bold mt-1">${index + 1}</span>
-                        <span>${m}</span>
-                    </li>
-                `).join('');
-            }
-            
-            for (let i = 1; i <= 4; i++) {
-                const el = document.getElementById(`displayFasilitas${i}`);
-                if (el) {
-                    el.innerText = profileData.fasilitas[i-1] || '';
-                }
-            }
-        }
-
         function populateProfileForm() {
             const editVisi = document.getElementById('editVisi');
             const editMisi = document.getElementById('editMisi');
-            
             if (editVisi) editVisi.value = profileData.visi;
             if (editMisi) editMisi.value = profileData.misi.join('\n');
-            
-            for (let i = 1; i <= 4; i++) {
-                const el = document.getElementById(`editFasilitasDesc${i}`);
-                if (el) {
-                    el.value = profileData.fasilitas[i-1] || '';
-                }
-            }
         }
 
         window.submitProfil = function(e) {
@@ -1335,23 +1881,16 @@
             const misiRaw = document.getElementById('editMisi').value;
             const misi = misiRaw.split('\n').map(m => m.trim()).filter(m => m.length > 0);
             
-            const fasilitas = [
-                document.getElementById('editFasilitasDesc1').value.trim(),
-                document.getElementById('editFasilitasDesc2').value.trim(),
-                document.getElementById('editFasilitasDesc3').value.trim(),
-                document.getElementById('editFasilitasDesc4').value.trim()
-            ];
-
             profileData.visi = visi;
             profileData.misi = misi;
-            profileData.fasilitas = fasilitas;
 
             saveData();
             renderDataSekolah();
             showToast("Profil & data sekolah berhasil diperbarui secara permanen!", "success");
         };
 
-        // --- CRUD TAB BERITA ---
+        // --- STREAMING_CHUNK: Menyusun fungsi tabel manajemen di panel dashboard... ---
+        // --- MANAJEMEN DASAR (TABEL DASHBOARD) ---
         let isEditMode = false;
         let currentEditId = null;
 
@@ -1367,7 +1906,7 @@
             } else {
                 urlContainer.classList.remove('hidden');
                 inputMedia.setAttribute('required', 'true');
-                labelMedia.innerText = type === 'image' ? 'URL Link Gambar Publik (contoh dari unsplash/imgur)' : 'Link URL Video YouTube';
+                labelMedia.innerText = type === 'image' ? 'URL Link Gambar Publik' : 'Link URL Video YouTube';
             }
         };
 
@@ -1395,7 +1934,7 @@
                     content: konten,
                     mediaUrl: mediaUrl,
                     timestamp: Date.now(),
-                    author: currentUserName
+                    author: currentUserName || "Administrator"
                 };
                 newsData.unshift(beritaBaru);
                 showToast("Berita baru berhasil diterbitkan!", "success");
@@ -1476,7 +2015,8 @@
             }).join('');
         };
 
-        // --- CRUD TAB GURU ---
+        // --- STREAMING_CHUNK: Menyusun manajemen akun admin (CRUD) dan inboxes... ---
+        // --- GURU MANAJEMEN TABEL ---
         let isGuruEditMode = false;
         let currentGuruEditId = null;
 
@@ -1539,7 +2079,7 @@
         };
 
         window.deleteGuru = async function(id) {
-            const setuju = await showConfirm("Hapus Pendidik", "Yakin ingin mengeluarkan guru ini dari database staff pengajar?");
+            const setuju = await showConfirm("Hapus Pendidik", "Yakin ingin mengeluarkan guru ini?");
             if (setuju) {
                 teachersData = teachersData.filter(x => x.id !== id);
                 saveData();
@@ -1577,7 +2117,7 @@
             }).join('');
         };
 
-        // --- SISTEM BACA PESAN & INBOX ACTIONS ---
+        // --- PESAN MASUK ---
         window.bacaPesan = function(id) {
             const p = inboxData.find(x => x.id === id);
             if (!p) return;
@@ -1589,9 +2129,9 @@
         };
 
         window.hapusPesan = async function(id) {
-            const setuju = await showConfirm("Hapus Pesan", "Apakah Anda yakin ingin membuang pesan ini dari kotak masuk?");
+            const setuju = await showConfirm("Hapus Pesan", "Apakah Anda yakin ingin membuang pesan ini?");
             if (setuju) {
-                inboxData = inboxData.filter(x => x.id !== id);
+                boxData = inboxData.filter(x => x.id !== id);
                 saveData();
                 showToast("Pesan dibuang dari inbox.", "info");
                 renderInboxTable();
@@ -1626,7 +2166,8 @@
             }).join('');
         };
 
-        // --- MANAJEMEN USER SISTEM (CRUD) ---
+        // --- STREAMING_CHUNK: Menyusun manajemen user akun... ---
+        // --- MANAJEMEN USER ---
         let isUserEditMode = false;
         let currentUserEditId = null;
 
@@ -1636,16 +2177,14 @@
             const pin = document.getElementById('userPin').value.trim();
             const role = document.getElementById('userRole').value;
 
-            // Validasi format PIN harus berupa angka
             if (!/^\d+$/.test(pin)) {
                 showToast("PIN hanya boleh mengandung angka!", "error");
                 return;
             }
 
-            // Validasi PIN unik agar tidak bentrok
             const isPinExist = usersData.some(u => u.pin === pin && u.id !== currentUserEditId);
             if (isPinExist) {
-                showToast("PIN tersebut sudah dipakai oleh pengguna lain! Gunakan PIN unik.", "error");
+                showToast("PIN tersebut sudah dipakai oleh pengguna lain!", "error");
                 return;
             }
 
@@ -1695,18 +2234,17 @@
             document.getElementById('formUser').reset();
 
             document.getElementById('userFormTitle').innerText = "Tambah Akun Pengguna";
-            document.getElementById('btnSubmitUser').innerHTML = `<i class="fas fa-user-plus"></i> Simpan Akun Pengguna`;
+            document.getElementById('btnSubmitUser').innerHTML = `<i class="fas fa-user-plus"></i> Simpan Akun`;
             document.getElementById('btnCancelUserEdit').classList.add('hidden');
         };
 
         window.deleteUser = async function(id) {
-            // Proteksi 1: Mencegah penghapusan akun diri sendiri yang sedang login
             if (id === currentUserId) {
-                showToast("Anda tidak bisa menghapus akun Anda sendiri yang sedang aktif digunakan!", "error");
+                showToast("Anda tidak bisa menghapus akun sendiri!", "error");
                 return;
             }
 
-            const setuju = await showConfirm("Hapus Pengguna", "Apakah Anda yakin ingin menghapus akun pengguna ini secara permanen dari sistem?");
+            const setuju = await showConfirm("Hapus Pengguna", "Apakah Anda yakin ingin menghapus akun pengguna ini secara permanen?");
             if (setuju) {
                 usersData = usersData.filter(u => u.id !== id);
                 saveData();
@@ -1741,7 +2279,6 @@
                     roleIcon = '<i class="fas fa-graduation-cap text-emerald-500 mr-1.5"></i>';
                 }
 
-                // Proteksi visual indikator akun yang sedang digunakan
                 const selfLabel = (u.id === currentUserId) ? '<span class="ml-2 text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">Sesi Aktif</span>' : '';
 
                 return `
@@ -1766,20 +2303,14 @@
             }).join('');
         };
 
-        // Sinkronisasi data ke Statistik Beranda
-        function updateStatsHome() {
-            const statsGuru = document.getElementById('statsGuru');
-            if (statsGuru) {
-                statsGuru.innerText = teachersData.length;
-            }
-        }
-
         // --- INISIALISASI UTAMA APLIKASI ---
         window.addEventListener('DOMContentLoaded', () => {
-            renderHomeNews();
+            renderSambutan();
             updateStatsHome();
             updateUnreadBadge();
             renderDataSekolah();
+            renderHomeNews();
+            renderContactPage();
             navigate('beranda');
         });
     </script>
